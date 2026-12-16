@@ -1,791 +1,709 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الكود المصري لأعمال الري والصرف | المرجع الهندسي</title>
-  <style>
-    /* =========================================
-       متغيرات الألوان والتصميم (سهلة التعديل)
-       ========================================= */
-    :root {
-      --primary: #0f4c81;        /* أزرق هندسي أساسي */
-      --primary-dark: #093256;
-      --secondary: #0d9488;      /* أخضر مائي / فيروزي */
-      --accent: #d97706;         /* كهرماني للتنبيهات والمعلومات اليومية */
-      --bg-body: #f4f7f9;
-      --bg-card: #ffffff;
-      --bg-sidebar: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 2px 8px rgba(15, 76, 129, 0.08);
-      --radius: 10px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-body);
-      color: var(--text-main);
-      line-height: 1.7;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* =========================================
-       الشريط العلوي (Header)
-       ========================================= */
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 1rem 1.5rem;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .header-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-icon {
-      background: rgba(255,255,255,0.15);
-      padding: 0.5rem;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .brand p {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      position: relative;
-      min-width: 260px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 0.55rem 2.2rem 0.55rem 0.9rem;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
-      transition: 0.2s;
-    }
-
-    .search-box input::placeholder {
-      color: #cbd5e1;
-    }
-
-    .search-box input:focus {
-      background: #fff;
-      color: var(--text-main);
-    }
-
-    .search-box svg {
-      position: absolute;
-      right: 0.7rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #cbd5e1;
-      pointer-events: none;
-    }
-
-    .btn {
-      padding: 0.55rem 1rem;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: 0.2s;
-    }
-
-    .btn-primary {
-      background-color: var(--secondary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background-color: #0f766e;
-    }
-
-    .btn-outline {
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255,255,255,0.25);
-    }
-
-    .btn-sm {
-      padding: 0.35rem 0.7rem;
-      font-size: 0.8rem;
-    }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    .btn-danger:hover {
-      background: #fecaca;
-    }
-
-    .btn-edit {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .btn-edit:hover {
-      background: #bae6fd;
-    }
-
-    /* =========================================
-       شريط معلومة اليوم من كود الري
-       ========================================= */
-    .daily-tip-banner {
-      background: #fffbeb;
-      border-bottom: 1px solid #fde68a;
-      padding: 0.85rem 1.5rem;
-    }
-
-    .daily-tip-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .tip-content {
-      flex: 1;
-    }
-
-    .tip-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.15rem 0.6rem;
-      border-radius: 4px;
-      margin-bottom: 0.3rem;
-    }
-
-    .tip-title {
-      font-weight: 700;
-      color: #92400e;
-      font-size: 0.98rem;
-      margin-right: 0.4rem;
-    }
-
-    .tip-body {
-      font-size: 0.9rem;
-      color: #78350f;
-      margin-top: 0.2rem;
-    }
-
-    /* =========================================
-       تخطيط الصفحة الرئيسي (Sidebar + Main)
-       ========================================= */
-    .layout {
-      max-width: 1400px;
-      width: 100%;
-      margin: 1.5rem auto;
-      padding: 0 1.5rem;
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 1.5rem;
-      flex: 1;
-    }
-
-    /* القائمة الجانبية للأبواب */
-    aside {
-      background: var(--bg-sidebar);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 1rem;
-      height: fit-content;
-      position: sticky;
-      top: 5.5rem;
-    }
-
-    .sidebar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 0.75rem;
-      margin-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sidebar-header h2 {
-      font-size: 1rem;
-      color: var(--primary);
-    }
-
-    .chapter-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .chapter-btn {
-      width: 100%;
-      text-align: right;
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 0.75rem 0.85rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      color: var(--text-main);
-    }
-
-    .chapter-btn:hover {
-      background: #f1f5f9;
-    }
-
-    .chapter-btn.active {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .chapter-num {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: 4px;
-      margin-left: 0.4rem;
-    }
-
-    .chapter-count {
-      font-size: 0.75rem;
-      background: #e2e8f0;
-      color: var(--text-muted);
-      padding: 0.1rem 0.5rem;
-      border-radius: 12px;
-    }
-
-    .chapter-btn.active .chapter-count {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    /* منطقة عرض محتوى الباب */
-    main {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .chapter-hero {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 1.5rem;
-      border-right: 5px solid var(--primary);
-    }
-
-    .chapter-hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .chapter-hero h2 {
-      font-size: 1.4rem;
-      color: var(--primary-dark);
-      margin-bottom: 0.4rem;
-    }
-
-    .chapter-hero p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* شريط الفلترة */
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      background: var(--bg-card);
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-tab {
-      background: #f1f5f9;
-      border: none;
-      padding: 0.4rem 0.85rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      color: var(--text-muted);
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .filter-tab.active, .filter-tab:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    /* بطاقات البنود والمواد الهندسية */
-    .clauses-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .clause-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 1.25rem 1.5rem;
-      transition: 0.2s;
-    }
-
-    .clause-card:hover {
-      border-color: #cbd5e1;
-    }
-
-    .clause-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .clause-title-group {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .clause-code {
-      background: #e0f2fe;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 5px;
-    }
-
-    .clause-type {
-      font-size: 0.78rem;
-      padding: 0.15rem 0.55rem;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-
-    .type-rule { background: #dcfce7; color: #166534; }
-    .type-equation { background: #f3e8ff; color: #6b21a8; }
-    .type-table { background: #ffedd5; color: #9a3412; }
-    .type-note { background: #f1f5f9; color: #475569; }
-
-    .clause-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .clause-actions {
-      display: flex;
-      gap: 0.4rem;
-    }
-
-    .clause-body {
-      font-size: 0.96rem;
-      color: #334155;
-      white-space: pre-line;
-    }
-
-    .equation-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-right: 4px solid #7e22ce;
-      padding: 0.85rem 1rem;
-      margin: 0.75rem 0;
-      border-radius: 6px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #1e293b;
-      direction: ltr;
-      text-align: center;
-    }
-
-    .table-wrapper {
-      overflow-x: auto;
-      margin-top: 0.75rem;
-    }
-
-    table.code-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    table.code-table th, table.code-table td {
-      border: 1px solid var(--border);
-      padding: 0.6rem 0.8rem;
-      text-align: center;
-    }
-
-    table.code-table th {
-      background: #f1f5f9;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-
-    table.code-table tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    .practical-tip {
-      margin-top: 0.85rem;
-      background: #f0fdf4;
-      border-right: 3px solid var(--secondary);
-      padding: 0.6rem 0.9rem;
-      font-size: 0.88rem;
-      color: #14532d;
-      border-radius: 4px;
-    }
-
-    /* =========================================
-       النوافذ المنبثقة (Modals) لإضافة/تعديل المحتوى
-       ========================================= */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 200;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal {
-      background: #fff;
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 1.5rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .modal-header h3 {
-      color: var(--primary);
-    }
-
-    .close-modal {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-      font-size: 0.9rem;
-    }
-
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 0.6rem 0.8rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--primary);
-    }
-
-    .form-group small {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      display: block;
-      margin-top: 0.25rem;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* التذييل */
-    footer {
-      background: #1e293b;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 1rem;
-      font-size: 0.85rem;
-      margin-top: 2rem;
-    }
-
-    /* الاستجابة للشاشات الصغيرة */
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      aside {
-        position: static;
-      }
-    }
-
-    /* تنسيق الطباعة */
-    @media print {
-      header, .daily-tip-banner, aside, .filter-bar, .clause-actions, footer, .no-print {
-        display: none !important;
-      }
-      .layout {
-        display: block;
-        margin: 0;
-        padding: 0;
-      }
-      .clause-card, .chapter-hero {
-        box-shadow: none;
-        border: 1px solid #ccc;
-        break-inside: avoid;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- الشريط العلوي -->
-  <header>
-    <div class="header-container">
-      <div class="brand">
-        <div class="brand-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M2 12h20M2 6h20M2 18h20M6 3v18M18 3v18"/>
-          </svg>
-        </div>
-        <div>
-          <h1>الكود المصري لأعمال الري والصرف</h1>
-          <p>منصة عرض وإدارة الأبواب والاشتراطات الهندسية</p>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
-          <input type="text" id="globalSearch" placeholder="ابحث في جميع أبواب الكود...">
-        </div>
-        <button class="btn btn-primary" onclick="openClauseModal()">+ إضافة بند جديد</button>
-        <button class="btn btn-outline" onclick="window.print()">طباعة الباب</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- شريط معلومة اليوم من كود الري -->
-  <section class="daily-tip-banner">
-    <div class="daily-tip-inner">
-      <div class="tip-content">
-        <span class="tip-badge">معلومة اليوم من كود الري</span>
-        <span class="tip-title" id="tipTitle"></span>
-        <p class="tip-body" id="tipBody"></p>
-      </div>
-      <button class="btn btn-sm" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d;" onclick="nextTip()">
-        معلومة أخرى ↻
-      </button>
-    </div>
-  </section>
-
-  <!-- المحتوى الرئيسي -->
-  <div class="layout">
-    <!-- القائمة الجانبية: أبواب الكود -->
-    <aside>
-      <div class="sidebar-header">
-        <h2>أبواب الكود</h2>
-        <button class="btn btn-sm btn-edit" onclick="openChapterModal()">+ باب جديد</button>
-      </div>
-      <ul class="chapter-list" id="chapterList"></ul>
-      <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); text-align: center;">
-        <button class="btn btn-sm" style="width:100%; justify-content:center; background:#f1f5f9; color:#475569;" onclick="resetDefaultData()">
-          استعادة البيانات الافتراضية
-        </button>
-      </div>
-    </aside>
-
-    <!-- منطقة عرض محتوى الباب المختار -->
-    <main>
-      <div class="chapter-hero">
-        <div class="chapter-hero-top">
-          <div>
-            <h2 id="activeChapterTitle">عنوان الباب</h2>
-            <p id="activeChapterDesc">وصف مختصر لمحتويات هذا الباب في الكود المصري.</p>
-          </div>
-          <button class="btn btn-sm btn-primary no-print" onclick="openClauseModal()">+ إضافة مادة لهذا الباب</button>
-        </div>
-      </div>
-
-      <!-- شريط التصفية حسب نوع المحتوى -->
-      <div class="filter-bar">
-        <div class="filter-tabs" id="filterTabs">
-          <button class="filter-tab active" data-filter="all">الكل</button>
-          <button class="filter-tab" data-filter="rule">قواعد واشتراطات</button>
-          <button class="filter-tab" data-filter="equation">معادلات تصميمية</button>
-          <button class="filter-tab" data-filter="table">جداول</button>
-          <button class="filter-tab" data-filter="note">ملاحظات تنفيذية</button>
-        </div>
-        <span id="resultsCount" style="font-size: 0.85rem; color: var(--text-muted);"></span>
-      </div>
-
-      <!-- قائمة البنود والمواد -->
-      <div class="clauses-grid" id="clausesContainer"></div>
-    </main>
-  </div>
-
-  <!-- نافذة إضافة / تعديل بند في الكود -->
-  <div class="modal-overlay" id="clauseModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="clauseModalTitle">إضافة بند جديد للكود</h3>
-        <button class="close-modal" onclick="closeModal('clauseModal')">&times;</button>
-      </div>
-      <form id="clauseForm" onsubmit="saveClause(event)">
-        <input type="hidden" id="editClauseId">
-        <div class="form-group">
-          <label>الباب التابع له</label>
-          <select id="clauseChapterSelect" required></select>
-        </div>
-        <div class="form-group">
-          <label>رقم البند / المادة (اختياري)</label>
-          <input type="text" id="clauseCodeInput" placeholder="مثال: بند 2-4-1">
-        </div>
-        <div class="form-group">
-          <label>عنوان البند أو الموضوع</label>
-          <input type="text" id="clauseTitleInput" required placeholder="مثال: السرعات المسموح بها في الترع الترابية">
-        </div>
-        <div class="form-group">
-          <label>نوع المحتوى</label>
-          <select id="clauseTypeInput" onchange="toggleExtraFields()">
-            <option value="rule">قاعدة / اشتراط هندسي</option>
-            <option value="equation">معادلة تصميمية</option>
-            <option value="table">جدول بيانات</option>
-            <option value="note">ملاحظة تنفيذية / صيانة</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>نص المحتوى أو الشرح</label>
-          <textarea id="clauseBodyInput" rows="4" required placeholder="اكتب تفاصيل البند أو الاشتراط الهندسي هنا..."></textarea>
-        </div>
-        <div class="form-group" id="equationFieldGroup" style="display:none;">
-          <label>صيغة المعادلة (تكتب بالإنجليزية/الرموز)</label>
-          <input type="text" id="clauseEquationInput" placeholder="Q = (1/n) * A * R^(2/3) * S^(1/2)" dir="ltr">
-        </div>
-        <div class="form-group" id="tableFieldGroup" style="display:none;">
-          <label>بيانات الجدول (افصل بين الأعمدة بعلامة | وبين الصفوف بسطر جديد)</label>
-          <textarea id="clauseTableInput" rows="4" placeholder="نوع التربة | الميل الجانبي (أفقي:رأسي) | أقصى سرعة (م/ث)&#10;طينية متماسكة | 1 : 1 | 0.75&#10;طميية رملية | 1.5 : 1 | 0.60"></textarea>
-          <small>السطر الأول يُعامل تلقائياً كعناوين لأعمدة الجدول.</small>
-        </div>
-        <div class="form-group">
-       
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكود المصري لأعمال الري والصرف | المنصة الهندسية التفاعلية</title>
+    <!-- استيراد خط تجوال العربي الأنيق والمناسب للقراءة الهندسية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. المتغيرات والألوان الهندسية (CSS Variables)
+           ========================================= */
+        :root {
+            --primary-dark: #0b4f6c;      /* الأزرق الداكن الهندسي */
+            --primary-light: #146c94;     /* درجة متوسطة للتفاعل */
+            --accent-aqua: #01baef;       /* الأزرق المائي المميز */
+            --accent-aqua-soft: #e0f7fe;  /* خلفية مائية ناعمة */
+            --bg-main: #f4f7f9;           /* الرمادي الفاتح المريح للعين */
+            --bg-card: #ffffff;           /* خلفية البطاقات */
+            --text-main: #1e293b;         /* لون النصوص الأساسي */
+            --text-muted: #64748b;        /* لون النصوص الفرعية */
+            --border-color: #cbd5e1;      /* لون الحدود الفاصلة */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 6px rgba(11, 79, 108, 0.06);
+            --shadow-md: 0 6px 16px rgba(11, 79, 108, 0.1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.25s ease;
+        }
+
+        /* =========================================
+           2. التهيئة العامة (Reset & Base Styles)
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+        }
+
+        /* =========================================
+           3. شريط الترويسة العلوي (Header)
+           ========================================= */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #07364b 100%);
+            color: #ffffff;
+            padding: 1rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--accent-aqua);
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            background: var(--accent-aqua);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+            box-shadow: 0 4px 10px rgba(1, 186, 239, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-title p {
+            font-size: 0.85rem;
+            color: #bae6fd;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 1;
+            max-width: 550px;
+            justify-content: flex-end;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 380px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.65rem 2.6rem 0.65rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .search-box input::placeholder {
+            color: #cbd5e1;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: #ffffff;
+            color: var(--text-main);
+            border-color: var(--accent-aqua);
+            box-shadow: 0 0 0 3px rgba(1, 186, 239, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #cbd5e1;
+            pointer-events: none;
+        }
+
+        .search-box input:focus + .search-icon {
+            color: var(--primary-dark);
+        }
+
+        /* =========================================
+           4. الهيكل الرئيسي (Layout: Sidebar + Main)
+           ========================================= */
+        .app-container {
+            display: flex;
+            min-height: calc(100vh - 82px);
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            width: 310px;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 1.25rem 1.25rem 0.75rem;
+            border-bottom: 1px solid #eef2f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .chapters-list {
+            list-style: none;
+            padding: 0.75rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .chapter-item {
+            margin-bottom: 0.45rem;
+        }
+
+        .chapter-btn {
+            width: 100%;
+            text-align: right;
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 0.8rem 0.9rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+
+        .chapter-btn:hover {
+            background: var(--bg-main);
+            border-color: #e2e8f0;
+        }
+
+        .chapter-btn.active {
+            background: var(--accent-aqua-soft);
+            border-color: var(--accent-aqua);
+            color: var(--primary-dark);
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chapter-badge {
+            background: var(--primary-dark);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            margin-top: 2px;
+        }
+
+        .chapter-btn.active .chapter-badge {
+            background: var(--accent-aqua);
+            color: var(--primary-dark);
+        }
+
+        .chapter-name {
+            font-size: 0.92rem;
+            line-height: 1.45;
+            flex: 1;
+        }
+
+        .chapter-count {
+            font-size: 0.75rem;
+            background: #e2e8f0;
+            color: var(--text-muted);
+            padding: 0.1rem 0.45rem;
+            border-radius: 12px;
+            margin-top: 3px;
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid #eef2f6;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* =========================================
+           5. منطقة المحتوى الرئيسية (Main Content)
+           ========================================= */
+        .main-content {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* بطاقة معلومة اليوم الهندسية */
+        .daily-tip-banner {
+            background: linear-gradient(120deg, #ffffff 0%, var(--accent-aqua-soft) 100%);
+            border: 1px solid #bae6fd;
+            border-right: 5px solid var(--accent-aqua);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+        }
+
+        .tip-content-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .tip-icon {
+            background: var(--primary-dark);
+            color: var(--accent-aqua);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tip-label {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .tip-text {
+            font-size: 0.96rem;
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        /* ترويسة الباب الحالي */
+        .chapter-header-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .chapter-title-area {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .chapter-tag {
+            display: inline-block;
+            background: var(--accent-aqua-soft);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+            border: 1px solid #bae6fd;
+        }
+
+        .chapter-title-area h2 {
+            font-size: 1.55rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .chapter-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .chapter-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        /* شريط تصفية نوع المحتوى */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .pill-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pill-btn:hover {
+            border-color: var(--primary-dark);
+            color: var(--primary-dark);
+        }
+
+        .pill-btn.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
+
+        /* =========================================
+           6. بطاقات المواد والبنود الهندسية (Cards)
+           ========================================= */
+        .articles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .code-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .code-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            padding: 1.1rem 1.35rem;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .card-header:hover {
+            background: #f8fafc;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .article-code-num {
+            background: var(--primary-dark);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .article-type-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .type-rule { background: #e0f2fe; color: #0369a1; }
+        .type-equation { background: #fef3c7; color: #b45309; }
+        .type-table { background: #dcfce7; color: #15803d; }
+        .type-practice { background: #f3e8ff; color: #7e22ce; }
+
+        .card-title-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .card-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-main);
+            color: var(--primary-dark);
+            border-color: var(--border-color);
+        }
+
+        .icon-btn.delete:hover {
+            background: #fee2e2;
+            color: var(--danger);
+            border-color: #fecaca;
+        }
+
+        .chevron-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .code-card.collapsed .chevron-icon {
+            transform: rotate(-90deg);
+        }
+
+        .card-body {
+            padding: 1.25rem 1.35rem;
+            border-top: 1px solid #f1f5f9;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.98rem;
+        }
+
+        .code-card.collapsed .card-body {
+            display: none;
+        }
+
+        /* تنسيق المعادلات الهندسية داخل البطاقات */
+        .formula-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-right: 4px solid var(--primary-dark);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 0.85rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            direction: ltr;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .formula-legend {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        /* تنسيق الجداول الهندسية */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 0.85rem 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .eng-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.92rem;
+        }
+
+        .eng-table th {
+            background: var(--primary-dark);
+            color: #ffffff;
+            padding: 0.75rem 1rem;
+            font-weight: 700;
+        }
+
+        .eng-table td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .eng-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .eng-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .notes-box {
+            margin-top: 0.85rem;
+            padding: 0.75rem 1rem;
+            background: #fffbeb;
+            border-right: 4px solid var(--warning);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #92400e;
+        }
+
+        /* =========================================
+           7. الأزرار القياسية (Buttons)
+           ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary-dark);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            box-shadow: 0 4px 10px rgba(11, 79, 108, 0.25);
+        }
+
+        .btn-aqua {
+            background: var(--accent-aqua);
+            color: var(--primary-dark);
+        }
+
+        .btn-aqua:hover {
+            background: #00a6d6;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-main);
+            border-color: var(--primary-dark);
+            color: var(--primary-dark);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        /* =========================================
+           8. النوافذ المنبثقة (Modals)
+           ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            overflow-y: auto;
